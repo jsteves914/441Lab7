@@ -3,7 +3,7 @@ from flask import Flask, request, render_template_string
 import os
 
 # ---------------- Hardware setup ----------------
-PIN_MAP = [17, 27, 22]  # LED1, LED2, LED3 GPIO (BCM numbering)
+PIN_MAP = [14, 15, 18]  # LED1, LED2, LED3 GPIO (BCM numbering)
 
 class _MockPWM:
     def __init__(self, pin): self.value = 0.0
