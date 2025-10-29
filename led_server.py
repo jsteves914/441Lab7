@@ -2,15 +2,15 @@
 from flask import Flask, request, render_template_string
 import os
 
-# ---------------- Hardware setup ----------------
-PIN_MAP = [14, 15, 18]  # LED1, LED2, LED3 GPIO (BCM numbering)
+
+PIN_MAP = [14, 15, 18]  
 
 class _MockPWM:
     def __init__(self, pin): self.value = 0.0
     def close(self): pass
 
 try:
-    # Use real hardware unless MOCK_GPIO is set
+   
     if os.getenv("MOCK_GPIO"): raise ImportError
     from gpiozero import PWMLED
     _LEDClass = PWMLED
@@ -19,17 +19,17 @@ except Exception:
 
 leds = [_LEDClass(pin) for pin in PIN_MAP]
 
-# Store brightness as integers 0–100 so state persists across requests
+
 brightness = [0, 0, 0]
 selected_idx = 0
 
 def set_led_percent(idx: int, pct: int):
     pct = max(0, min(100, int(pct)))
     brightness[idx] = pct
-    # gpiozero PWMLED.value expects 0.0–1.0
+   
     leds[idx].value = pct / 100.0
 
-# ---------------- Web app ----------------
+
 app = Flask(__name__)
 
 TEMPLATE = """
@@ -78,7 +78,7 @@ def index():
             led, lvl = selected_idx, brightness[selected_idx]
         set_led_percent(led, lvl)
         selected_idx = led
-        slider_value = lvl  # reflect what the user just set
+        slider_value = lvl  
     return render_template_string(
         TEMPLATE,
         levels=brightness,
