@@ -2,8 +2,8 @@
 from flask import Flask, request, jsonify, render_template_string
 import os
 
-# ---------------- Hardware setup ----------------
-PIN_MAP = [17, 27, 22]  # LED1, LED2, LED3 (BCM numbering)
+
+PIN_MAP = [14, 15, 18]  
 
 class _MockPWM:
     def __init__(self, pin): self.value = 0.0
@@ -17,7 +17,7 @@ except Exception:
     _LED = _MockPWM
 
 leds = [_LED(pin) for pin in PIN_MAP]
-levels = [0, 0, 0]  # percent 0–100, persisted in memory
+levels = [0, 0, 0] 
 
 
 def set_led(idx: int, pct: int):
@@ -26,7 +26,7 @@ def set_led(idx: int, pct: int):
     leds[idx].value = pct / 100.0
 
 
-# ---------------- Web app ----------------
+
 app = Flask(__name__)
 
 PAGE = """
@@ -126,7 +126,7 @@ PAGE = """
 
 @app.route("/", methods=["GET"])
 def page():
-    # Send full HTML + JS to the client
+    
     return render_template_string(PAGE, levels=levels)
 
 @app.route("/api/state", methods=["GET"])
